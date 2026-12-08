@@ -9,5 +9,34 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-031115-C9D6-ElizaldeLuoNonnesting1233And1322",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each integer $n\\ge 0$, consider the words on the multiset $\\{1,1,2,2,\\ldots,n,n\\}$. A word contains a pattern if it has a subsequence with the same strict order and equality relations as the pattern. It avoids the pattern if no such subsequence exists. The word is nonnesting if it avoids both $1221$ and $2112$. Write $c_n(\\{1233,1322\\})$ for the number of nonnesting words that also avoid both $1233$ and $1322$.\n\nElizalde and Luo conjecture the ordinary generating function\n$$R(x)=\\sum_{n\\ge0}c_n(\\{1233,1322\\})x^n=\\frac{(1-x)^2-\\sqrt{(1-x)^4-4x(1-x)^2}}{2x}.$$\n\nTake the formal square root with constant term $1$. The unique empty word gives $c_0(\\{1233,1322\\})=1$. Equivalently, the counting series $R\\in\\mathbb Z[[x]]$ satisfies\n$$xR(x)^2-(1-x)^2R(x)+(1-x)^2=0.$$",
+          "title": "Elizalde–Luo’s Table 4 conjecture for nonnesting permutations avoiding 1233 and 1322",
+          "value": "The identity determines the number of nonnesting permutations that avoid 1233 and 1322 in every size and identifies their counting sequence with the Royal-path numbers A006319."
+        },
+        "zh": {
+          "statement": "对每个整数 $n\\ge 0$，考虑多重集 $\\{1,1,2,2,\\ldots,n,n\\}$ 的所有排列。若一个词有一个与某模式具有相同严格大小关系和相等关系的子序列，则该词包含这个模式。若没有这样的子序列，则该词避免这个模式。若一个词同时避免 $1221$ 和 $2112$，则称其为非嵌套置换。记 $c_n(\\{1233,1322\\})$ 为还同时避免 $1233$ 和 $1322$ 的非嵌套置换数。\n\nElizalde 与 Luo 猜想其普通生成函数满足\n$$R(x)=\\sum_{n\\ge0}c_n(\\{1233,1322\\})x^n=\\frac{(1-x)^2-\\sqrt{(1-x)^4-4x(1-x)^2}}{2x}.$$\n\n形式平方根取常数项为 $1$ 的分支。$n=0$ 时只含空词，因此 $c_0(\\{1233,1322\\})=1$。等价地，计数级数 $R\\in\\mathbb Z[[x]]$ 满足\n$$xR(x)^2-(1-x)^2R(x)+(1-x)^2=0.$$",
+          "title": "Elizalde–Luo 表 4 猜想：同时避免 1233 和 1322 的非嵌套置换",
+          "value": "该恒等式确定每个尺寸同时避免 1233 和 1322 的非嵌套置换数，并将其计数序列与 Royal 路径数 A006319 联系起来。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Sergi Elizalde",
+          "Amya Luo"
+        ],
+        "locator": "Section 4, Table 4, third data row {1233,1322}. The OGF and OEIS cells from the preceding row each span two rows.",
+        "path": "README.md",
+        "prior_credit": "Elizalde and Luo posed this row in the 2024 preprint and report checks through n = 8. They identify its conjectured counting series with OEIS A006319. TrureTuring’s cited Lean result proves the full quadratic identity by transferring the counting series from the avoidance class for {1132,2213} via a size-preserving bijection.\n\nElizalde 与 Luo 在 2024 年预印本中提出该猜想，并报告验证到 n = 8。原文将猜想的计数级数列为 OEIS A006319。所引 TrureTuring Lean 结果通过保持尺寸的双射应用避免 {1132,2213} 一类的计数级数，证明本题对所有尺寸的二次恒等式。",
+        "revision": "207b220a5a0f2a3ece6af60d457c64c5869fed08",
+        "sha256": "f61ed5961aa97d71f90b1ee53b506f25ba157648d49432ab183d2fec8bf018ba"
+      },
+      "state": "preparing",
+      "target_digest": "e4ab2a74a9bfd7f2c62f1efe0d959b38dfa4cb54273e5e3144643b9a4cac94c4"
+    }
+  }
 }
