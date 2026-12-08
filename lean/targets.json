@@ -24,6 +24,30 @@
           "value": "该恒等式确定每个尺寸同时避免 1233 和 1322 的非嵌套置换数，并将其计数序列与 Royal 路径数 A006319 联系起来。"
         }
       },
+      "review": {
+        "boundary_cases": "At n=0 the only word is empty and all four avoidance tests hold. Equation forces constant term 1. The formal square root takes the constant-1 branch.",
+        "correspondence": {
+          "conclusion": "R=Σ c_n({1233,1322})x^n has the Table 4 OGF, equivalently xR²-(1-x)²R+(1-x)²=0.",
+          "correspondence": "The class is finite at each n. Completing the square with A=(1-x)^2 yields (A-2xR)^2=A²-4xA and the square root has constant 1. Conversely the original OGF solves the quadratic. The difference of two roots is annihilated by x(R+S)-A, a unit, so the solution is unique.",
+          "definitions": "Section 1 gives the doubled multiset, containment by strict order and equality, nonnesting via avoiding 1221 and 2112, and c_n(Λ)=|C_n(Λ)|. All appear in the frozen Target.lean.",
+          "hypotheses": "For each natural number n, count precisely permutations of two copies of 1 through n that simultaneously avoid all four displayed patterns.",
+          "reviewer": "site-review-CVXb89yDfR76sc96S0TvxklKfsb46kfS9G7B6fD58xU",
+          "scope": "Exact count at every n including 0. The other shared-cell row {1132,2213} independently fixes a different avoidance class. The paper’s Theorem 4.1 on ijjk descent polynomials does not cover this pair.",
+          "source_statement": "arXiv:2412.00336v6, §4 Table 4 third data row {1233,1322}, https://arxiv.org/html/2412.00336v6#S4.T4.2.4. Original v1 #S4.T4.2.5 includes the same conjecture."
+        },
+        "dependencies": "Mathlib.Data.Set.Card, Mathlib.Data.List.Range, Mathlib.RingTheory.PowerSeries.Basic. The target itself imports no TrureTuring theorem.",
+        "domains": "n : Nat, words : List Nat; values are 1..n each twice; pattern map is strictly increasing on contiguous positive ranks. R : PowerSeries ℤ.",
+        "evidence": {
+          "audit_sha256": "5372dbe3611f4f738e83744254b0ff33f552ddd77b8a1c1d4437c939b891728b",
+          "owner_pull_request": 1,
+          "proposal_sha256": "b57620e791cb9aaccf2fe1669edfa59709ba1ce1aff4f2abbea38479ae9c1e8a"
+        },
+        "nonvacuity": "Each set of doubled multiset permutations is finite and ncard is the cardinality of the actual avoidance subclass. The series identity fixes all coefficients.",
+        "preparer": "site-publication-207b220a5a0f2a3ece6af60d457c64c5869fed08",
+        "reviewer": "site-review-CVXb89yDfR76sc96S0TvxklKfsb46kfS9G7B6fD58xU",
+        "source_sha256": "f61ed5961aa97d71f90b1ee53b506f25ba157648d49432ab183d2fec8bf018ba",
+        "target_digest": "e4ab2a74a9bfd7f2c62f1efe0d959b38dfa4cb54273e5e3144643b9a4cac94c4"
+      },
       "source": {
         "authors": [
           "Sergi Elizalde",
@@ -35,7 +59,7 @@
         "revision": "207b220a5a0f2a3ece6af60d457c64c5869fed08",
         "sha256": "f61ed5961aa97d71f90b1ee53b506f25ba157648d49432ab183d2fec8bf018ba"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "e4ab2a74a9bfd7f2c62f1efe0d959b38dfa4cb54273e5e3144643b9a4cac94c4"
     }
   }
