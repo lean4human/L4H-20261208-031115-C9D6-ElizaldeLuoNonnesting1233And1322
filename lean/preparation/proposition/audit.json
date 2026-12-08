@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "For n=0 the unique permutation is [].",
+      "clause": "doubled-multiset",
+      "conclusion": "The word is counted once in the avoidance set.",
+      "definitions": "List.Perm is multiplicity-preserving permutation of the doubled alphabet.",
+      "dependencies": "Mathlib lists, permutations and Set.ncard.",
+      "hypotheses": "Word consists exactly of two copies of each positive integer at most n.",
+      "nonvacuity": "For every n the increasing word 11 22 … nn is a doubled-multiset word; the class of such words is finite (fixed length 2n over a finite alphabet).",
+      "quantifiers": "Every n : ℕ and each word : List ℕ are represented. List.range' 1 n is [1,…,n].",
+      "scope_and_credit": "Original definitions in §1, Elizalde and Luo.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Length below four cannot contain any of the displayed length-four patterns.",
+      "clause": "classical-containment",
+      "conclusion": "The mapped pattern is a classical subsequence of the original word and distinct ranks have distinct ordered letters.",
+      "definitions": "The four relevant patterns use every rank from 1 through the maximum; hence the monotone map is exactly the same strict order and equality condition.",
+      "dependencies": "Mathlib List.Sublist and List operations.",
+      "hypotheses": "No adjacency requirement for occurrence. The map values are actual letters of the word.",
+      "nonvacuity": "List.Sublist witnesses actual increasing positions and every original occurrence yields such a rank map.",
+      "quantifiers": "All rank assignments and all subsequences via List.Sublist. Strict increase is on each adjacent rank from 1 to max.",
+      "scope_and_credit": "Preserves both order and multiplicities in §1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n=0 and n=1 the class has precisely one word each, at n=2 the extra patterns on three distinct ranks are impossible.",
+      "clause": "nonnesting-and-pattern-set",
+      "conclusion": "The set is exactly C_n({1233,1322}).",
+      "definitions": "Nonnesting is the pair of forbidden nest patterns and both further patterns are required simultaneously.",
+      "dependencies": "Local Target.lean definitions only; Mathlib Set and List.",
+      "hypotheses": "Doubled multiset domain and classical pattern containment.",
+      "nonvacuity": "Finite set of lists, with the empty word included at n=0; avoids all four patterns.",
+      "quantifiers": "Every counted word must avoid every one of the four patterns; no other restriction.",
+      "scope_and_credit": "The previous row {1132,2213} shares the OGF and OEIS cell with rowspan=2; it concerns a distinct avoidance predicate. The original Table 4 conjecture is credited to both authors; the common enumeration is established by the pinned TrureTuring result via a bijection.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Constant coefficient yields -R(0)+1=0; the unique empty word gives coefficient 1; the division by x has a removable formal zero.",
+      "clause": "exact-generating-function",
+      "conclusion": "The quadratic gives (A-2xR)^2=A^2-4xA. Over Q[[x]] the constant-1 square root is unique, and R=(A-sqrt(A^2-4xA))/(2x). Conversely the displayed OGF satisfies the quadratic. If R,S solve it, (R-S)(x(R+S)-A)=0 and the second factor is a unit, so R=S.",
+      "definitions": "Each coefficient is the exact finite cardinality in ℤ. With A=(1-x)^2 the quadratic is xR²-AR+A=0.",
+      "dependencies": "Mathlib.RingTheory.PowerSeries.Basic, Mathlib.Data.Set.Card. The frozen proposition depends on Mathlib alone.",
+      "hypotheses": "Formal series; A has unit constant term 1. A-2xR has constant 1.",
+      "nonvacuity": "This is equality of complete counting series with a unique solution, not just a finite computation or growth estimate.",
+      "quantifiers": "All n∈ℕ are coefficients of an equality in ℤ[[x]], without any bound on n.",
+      "scope_and_credit": "Original-conjecture in 2024 v1 and 2026 v6, open-question registration; reported finite checks belong to the paper, full series proof to TrureTuring at 16ce4fe3b8422b0542e46736327f4bcae9168545.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "b57620e791cb9aaccf2fe1669edfa59709ba1ce1aff4f2abbea38479ae9c1e8a",
+  "repository": "lean4human/L4H-20261208-031115-C9D6-ElizaldeLuoNonnesting1233And1322",
+  "reviewer_operation": "site-review-CVXb89yDfR76sc96S0TvxklKfsb46kfS9G7B6fD58xU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Independent comparison of fixed v6 HTML Section 1 and Table 4 with the actual frozen GitHub Target.lean, manuscript, bilingual admin record, and publication request/response. The row has a shared two-row OGF and A006319 cell. All four avoidance predicates, the doubled multiset and the all-n exact counting identity are preserved. The original v1 has this same row at S4.T4.2.5. The square-root formula and quadratic determine the same series including the empty word. The independent source row has a sibling record for {1132,2213}, which counts a different class with the same conjectured OGF. Catalog review found no second registration for this row. Original authors are credited as proposers in 2024; the cited TrureTuring result is credited as the full formal proof.",
+  "source_digest": "f61ed5961aa97d71f90b1ee53b506f25ba157648d49432ab183d2fec8bf018ba",
+  "target_id": "proposition"
+}
